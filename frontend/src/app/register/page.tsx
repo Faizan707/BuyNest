@@ -1,17 +1,22 @@
 import Link from "next/link";
+import AuthShell from "@/components/AuthShell";
 import RegisterForm from "@/components/RegisterForm";
 
 export default function RegisterPage() {
   return (
-    <main className="flex flex-1 flex-col items-center justify-center gap-8 p-8">
-      <h1 className="text-3xl font-semibold tracking-tight">Register</h1>
+    <AuthShell
+      title="Join BuyNest"
+      subtitle="Create a buyer account or open a seller store."
+      footer={
+        <p>
+          Already have an account?{" "}
+          <Link href="/login" className="font-medium text-leaf underline-offset-2 hover:underline">
+            Sign in
+          </Link>
+        </p>
+      }
+    >
       <RegisterForm />
-      <p className="text-sm text-zinc-600">
-        Already have an account?{" "}
-        <Link href="/login" className="underline">
-          Login
-        </Link>
-      </p>
-    </main>
+    </AuthShell>
   );
 }

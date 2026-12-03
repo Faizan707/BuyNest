@@ -1,26 +1,118 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --ink: #12261f;
+  --ink-soft: #1f3d32;
+  --leaf: #2f6b4f;
+  --mist: #e8f0eb;
+  --fog: #f3f7f4;
+  --paper: #fbfcfb;
+  --line: #c9d8cf;
+  --muted: #5b7267;
+  --danger: #b42318;
+  --success: #1f7a4c;
+  --background: var(--fog);
+  --foreground: var(--ink);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-leaf: var(--leaf);
+  --color-mist: var(--mist);
+  --color-fog: var(--fog);
+  --color-paper: var(--paper);
+  --color-line: var(--line);
+  --color-muted: var(--muted);
+  --color-danger: var(--danger);
+  --color-success: var(--success);
+  --font-sans: var(--font-figtree);
+  --font-display: var(--font-syne);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100%;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-figtree), sans-serif;
+  }
+
+  a {
+    text-decoration: none;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes soft-zoom {
+  from {
+    transform: scale(1.06);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-rise {
+  animation: rise-in 0.8s ease-out both;
+}
+
+.animate-rise-delay {
+  animation: rise-in 0.9s ease-out 0.12s both;
+}
+
+.animate-rise-delay-2 {
+  animation: rise-in 0.9s ease-out 0.24s both;
+}
+
+.animate-zoom {
+  animation: soft-zoom 1.4s ease-out both;
+}
+
+.animate-fade {
+  animation: fade-in 0.7s ease-out both;
+}
+
+.site-grain {
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(47, 107, 79, 0.08), transparent 28%),
+    radial-gradient(circle at 88% 12%, rgba(18, 38, 31, 0.06), transparent 24%),
+    linear-gradient(180deg, #f7faf8 0%, #eef5f0 100%);
+}
+
+.auth-panel {
+  background:
+    linear-gradient(160deg, rgba(18, 38, 31, 0.72), rgba(18, 38, 31, 0.35)),
+    url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=1600&q=80")
+      center / cover no-repeat;
 }

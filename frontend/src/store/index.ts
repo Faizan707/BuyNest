@@ -1,6 +1,9 @@
 import { configureStore } from "@reduxjs/toolkit";
 import { baseApi } from "@/api/baseApi";
 import "@/api/userApi";
+import "@/api/storeApi";
+import "@/api/productApi";
+import "@/api/uploadApi";
 
 export const makeStore = () =>
   configureStore({

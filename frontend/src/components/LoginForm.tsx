@@ -5,6 +5,7 @@ import { useForm } from "react-hook-form";
 import { useLoginUserMutation } from "@/api/userApi";
 import type { LoginUserInput } from "@/types/api";
 import Button from "@/components/ui/Button";
+import Input from "@/components/ui/Input";
 import { saveAuth } from "@/lib/auth";
 
 export default function LoginForm() {
@@ -36,40 +37,29 @@ export default function LoginForm() {
   };
 
   return (
-    <form
-      onSubmit={handleSubmit(onSubmit)}
-      className="mx-auto flex w-full max-w-sm flex-col gap-4"
-    >
-      <div>
-        <input
-          type="email"
-          {...register("email", { required: "Email is required" })}
-          placeholder="Email"
-          className="w-full rounded border border-zinc-300 px-3 py-2"
-        />
-        {errors.email && (
-          <p className="mt-1 text-sm text-red-600">{errors.email.message}</p>
-        )}
-      </div>
+    <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
+      <Input
+        label="Email"
+        type="email"
+        placeholder="you@email.com"
+        error={errors.email?.message}
+        {...register("email", { required: "Email is required" })}
+      />
 
-      <div>
-        <input
-          type="password"
-          {...register("password", { required: "Password is required" })}
-          placeholder="Password"
-          className="w-full rounded border border-zinc-300 px-3 py-2"
-        />
-        {errors.password && (
-          <p className="mt-1 text-sm text-red-600">{errors.password.message}</p>
-        )}
-      </div>
+      <Input
+        label="Password"
+        type="password"
+        placeholder="Your password"
+        error={errors.password?.message}
+        {...register("password", { required: "Password is required" })}
+      />
 
-      <Button type="submit" disabled={isLoading}>
-        {isLoading ? "Logging in..." : "Login"}
+      <Button type="submit" disabled={isLoading} className="mt-2 w-full">
+        {isLoading ? "Signing in..." : "Sign in"}
       </Button>
 
       {error && (
-        <p className="text-sm text-red-600">Invalid email or password</p>
+        <p className="text-sm text-danger">Invalid email or password</p>
       )}
     </form>
   );

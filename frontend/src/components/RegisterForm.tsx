@@ -5,6 +5,7 @@ import { useForm } from "react-hook-form";
 import { useRegisterUserMutation } from "@/api/userApi";
 import type { CreateUserInput } from "@/types/api";
 import Button from "@/components/ui/Button";
+import Input from "@/components/ui/Input";
 
 export default function RegisterForm() {
   const router = useRouter();
@@ -34,59 +35,53 @@ export default function RegisterForm() {
   };
 
   return (
-    <form
-      onSubmit={handleSubmit(onSubmit)}
-      className="mx-auto flex w-full max-w-sm flex-col gap-4"
-    >
-      <div>
-        <input
-          {...register("name", { required: "Name is required" })}
-          placeholder="Name"
-          className="w-full rounded border border-zinc-300 px-3 py-2"
-        />
-        {errors.name && (
-          <p className="mt-1 text-sm text-red-600">{errors.name.message}</p>
-        )}
-      </div>
+    <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col gap-4">
+      <Input
+        label="Name"
+        placeholder="Your name"
+        error={errors.name?.message}
+        {...register("name", { required: "Name is required" })}
+      />
 
-      <div>
-        <input
-          type="email"
-          {...register("email", { required: "Email is required" })}
-          placeholder="Email"
-          className="w-full rounded border border-zinc-300 px-3 py-2"
-        />
-        {errors.email && (
-          <p className="mt-1 text-sm text-red-600">{errors.email.message}</p>
-        )}
-      </div>
+      <Input
+        label="Email"
+        type="email"
+        placeholder="you@email.com"
+        error={errors.email?.message}
+        {...register("email", { required: "Email is required" })}
+      />
 
-      <div>
-        <input
-          type="password"
-          {...register("password", {
-            required: "Password is required",
-            minLength: { value: 6, message: "Min 6 characters" },
-          })}
-          placeholder="Password"
-          className="w-full rounded border border-zinc-300 px-3 py-2"
-        />
-        {errors.password && (
-          <p className="mt-1 text-sm text-red-600">{errors.password.message}</p>
-        )}
-      </div>
+      <Input
+        label="Password"
+        type="password"
+        placeholder="At least 6 characters"
+        error={errors.password?.message}
+        {...register("password", {
+          required: "Password is required",
+          minLength: { value: 6, message: "Min 6 characters" },
+        })}
+      />
 
-      <label className="flex items-center gap-2 text-sm text-zinc-700">
-        <input type="checkbox" {...register("isSeller")} className="size-4" />
-        Create seller account
+      <label className="flex cursor-pointer items-start gap-3 rounded-md border border-line bg-paper px-3.5 py-3 text-sm text-ink">
+        <input
+          type="checkbox"
+          {...register("isSeller")}
+          className="mt-0.5 size-4 cursor-pointer accent-leaf"
+        />
+        <span>
+          <span className="block font-medium">Create a seller account</span>
+          <span className="text-muted">
+            Open your own store and list products on BuyNest.
+          </span>
+        </span>
       </label>
 
-      <Button type="submit" disabled={isLoading}>
-        {isLoading ? "Creating..." : "Register"}
+      <Button type="submit" disabled={isLoading} className="mt-2 w-full">
+        {isLoading ? "Creating account..." : "Create account"}
       </Button>
 
       {error && (
-        <p className="text-sm text-red-600">Failed to create user</p>
+        <p className="text-sm text-danger">Failed to create account</p>
       )}
     </form>
   );
